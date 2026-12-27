@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" fill="none">
+  <defs>
+    <path id="ridge" d="M-80 219Q49 145 183 178T408 166C479 138 517 117 591 125S736 103 811 58"/>
+    <linearGradient id="fade" x2="85%" y2="0%">
+      <stop stop-color="#d9e8d1" stop-opacity="0"/>
+      <stop offset="1" stop-color="#d9e8d1" stop-opacity=".35"/>
+    </linearGradient>
+    <g id="hills">
+      <use href="#ridge"/>
+      <use href="#ridge" transform="translate(0 9)"/>
+      <use href="#ridge" transform="translate(0 18)"/>
+      <use href="#ridge" transform="translate(0 27)"/>
+    </g>
+  </defs>
+  <g stroke="url(#fade)" stroke-width=".8">
+    <use href="#hills"/>
+    <use href="#hills" transform="translate(-20 44) skewY(-1)"/>
+    <use href="#hills" transform="translate(-35 88) skewY(-2)"/>
+    <use href="#hills" transform="translate(-45 127) skewY(-2.5)"/>
+    <use href="#hills" transform="translate(-48 166) skewY(-3)"/>
+  </g>
+  <g stroke="#f3d79f" stroke-width="1.5" stroke-linecap="round">
+    <circle cx="140" cy="128" r="7"/>
+    <circle cx="140" cy="128" r="2" fill="#f3d79f"/>
+    <path stroke-dasharray="3 7" d="M151 125Q246 79 335 99C462 128 429 161 391 147S411 42 613 48"/>
+    <path stroke-linejoin="round" transform="translate(640 48) rotate(-4)" d="M-17-4l9 0-14-18h7L5-4h19q13 4 0 8H5l-20 18h-7L-8 4h-9l-6 5h-4l3-9-3-9h4Z"/>
+  </g>
+</svg>
