@@ -14,16 +14,15 @@ Open [the local site](http://127.0.0.1:5173). Changes in `src/` and `public/` re
 
 ## Publishing
 
-Run `npm run build` and publish the **contents** of `dist/` at the root of the HTTPS site. The host must serve directory index files for `/medical-specialties/` and `/ayurveda/`. Keep the client brief and inspiration files outside the host’s public directory. The supplied server is for local development only.
+Run `npm run build` and publish the **contents** of `dist/` at the root of the HTTPS site. The host must serve directory index files for `/medical-specialties/`, `/ayurveda/` and `/enquiry/`. Keep the client brief and inspiration files outside the host’s public directory. The supplied server is for local development only.
 
 - Canonical, sharing and sitemap URLs use `https://aegismedglobal.com`. Set the domain in `src/content.js` before building if needed. Submit `/sitemap.xml` to search engines after deployment.
-- The enquiry dialog prepares a WhatsApp message for **+91 86063 02648**. On Continue the visitor's selected topic and optional answers go to WhatsApp in the link. Sending to Aegis is a separate action in WhatsApp. The site has no submission database, file uploads, analytics or tracking cookies. Confirm the receiving account and review the privacy wording with the client before launch.
-- The email setting in `src/content.js` is intentionally blank. Enter a verified address there to show a footer email link. Rebuild after editing.
+- The patient enquiry page prepares an email draft to **dr@aegismedglobal.com** with the visitor’s details and optional notes. Contact details live in `src/content.js`.
 - The client DOCX supplied the service descriptions, programme lengths, founder details and medical disclaimer. Have Aegis confirm current availability and review the added planning FAQs before publication. Photos are illustrative. No person pictured is identified as Aegis staff, a named practitioner or a patient of Aegis.
 
 ## Design and content
 
-The Munnar sunrise was selected over a split consultation portrait and a full-width houseboat scene. It gives the headline a quiet background while introducing Kerala. The gallery is visitor-controlled. The lotus and cross mark, service pictograms and route illustration are original SVG work. Newsreader and DM Sans are self-hosted with their licences under `public/fonts/`.
+The Munnar sunrise was selected over a split consultation portrait and a full-width houseboat scene. It gives the headline a quiet background while introducing Kerala. The gallery is visitor-controlled. The shield emblem was recreated from the client’s business card, with a high-resolution transparent PNG and web variants in `public/brand/`. Newsreader and DM Sans are self-hosted with their licences under `public/fonts/`.
 
 [SHA Wellness](https://shawellness.com/en/) and [Ananda](https://www.anandaspa.com/) informed the photography and typography study. [Malaysia Healthcare](https://malaysiahealthcare.org/), [Apollo’s visit planning guide](https://www.apollohospitals.com/international-patient-services/plan-your-visit) and [Vaidam](https://www.vaidam.com/) informed the navigation and patient journey review. The site uses the Aegis brief for its offerings.
 

@@ -1,6 +1,7 @@
 export const contact = {
-  whatsapp: "+91 80890 82841",
-  email: "", // Placeholder. Add the confirmed address to display it in the footer.
+  phones: ["+91 80890 82841", "+91 94464 60948"],
+  email: "dr@aegismedglobal.com",
+  office: ["Heiley Offices, Pallath Square", "Kalamassery P.O.", "Ernakulam 683104, Kerala, India"],
 };
 export const domain = "https://aegismedglobal.com";
 export const pages = {
@@ -15,6 +16,10 @@ export const pages = {
   ayurveda: [
     "Ayurveda & Wellness Programmes in Kerala",
     "Explore traditional Ayurvedic therapies and 7 to 28 day wellness programmes in Kerala. Aegis Med Global coordinates consultations, travel and accommodation.",
+  ],
+  enquiry: [
+    "Patient Enquiry",
+    "Contact Aegis Med Global for help arranging medical treatment, Ayurveda and travel to India. Tell us what kind of care you’re looking for and ask which records to prepare.",
   ],
 };
 export const slides = [
@@ -173,7 +178,7 @@ export const stages = [
 export const faq = [
   [
     "What should I include in my first enquiry?",
-    "Your first name, country and the kind of help you’d like are enough. Please leave out reports, identification numbers and other sensitive details. We can explain how to share records with your chosen provider later.",
+    "Include your name, country or region, callback number and the kind of help you’d like. Please leave out reports, identification numbers and other sensitive details. We can explain how to share records with your chosen provider later.",
   ],
   [
     "How much will my treatment and stay cost?",

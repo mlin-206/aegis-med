@@ -1,5 +1,5 @@
 import { mkdirSync, writeFileSync, cpSync } from 'node:fs'
-import { icon, mark, drawing } from './icons.js'
+import { icon, drawing } from './icons.js'
 import {
   domain,
   pages,
@@ -13,12 +13,15 @@ import {
   programmes,
 } from './content.js'
 
-const phone = contact.whatsapp.replace(/\D/g, '')
-const chat = 'https://wa.me/' + phone
-const logo = `<a class="logo" href="/" aria-label="Aegis Med Global home">${mark}<span>AEGIS <small>MED GLOBAL</small></span></a>`
+const dial = (phone) => phone.replace(/[^+\d]/g, '')
+const tel = (phone) => 'tel:' + dial(phone)
+const email = 'mailto:' + contact.email
+const logo = `<a class="logo" href="/" aria-label="Aegis Med Global home"><img class="mark" src="/brand/aegis-shield.webp" width="149" height="160" alt=""><span>AEGIS <small>MED GLOBAL</small></span></a>`
 const arrow = icon('upRight')
+const enquiryUrl = (topic = '') => '/enquiry/' + (topic ? '?treatment=' + encodeURIComponent(topic) : '')
+const programmeName = (title, i) => `${7 * (i + 1)}-Day ${title} Programme`
 const button = (label = 'Plan Your Journey', topic = '') =>
-  `<a class="button gold" data-enquiry="${topic}" href="${chat}">${label} ${arrow}</a>`
+  `<a class="button gold" href="${enquiryUrl(topic)}">${label} ${arrow}</a>`
 const heading = (label) => `<div class="label">${label}</div>`
 const links = [
   ['/#about', 'About Us'],
@@ -36,12 +39,12 @@ const header = (page) => `<a href="#main" class="skip">Skip to content</a>
     <a href="/" ${!page ? 'aria-current="page"' : ''}>Home</a>
     ${navLink(0)}
     <div class="submenu">
-      <button aria-expanded="false" aria-controls="dropdown" ${page ? 'class="selected"' : ''}>Specialties ${icon('chevron')}</button>
+      <button aria-expanded="false" aria-controls="dropdown" ${['medical-specialties', 'ayurveda'].includes(page) ? 'class="selected"' : ''}>Specialties ${icon('chevron')}</button>
       <div id="dropdown" hidden>${navLink(1)}${navLink(2)}</div>
     </div>
     ${navLink(3)}${navLink(4)}
   </nav>
-  <a href="${chat}" class="button contact" data-enquiry="">${icon('whatsapp')} Contact Us</a>
+  <a href="/enquiry/" class="button contact" ${page === 'enquiry' ? 'aria-current="page"' : ''}>Patient Enquiry ${arrow}</a>
   <button aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false" class="hamburger">${icon('menu')}${icon('close')}</button>
 </div></header>`
 
@@ -86,13 +89,22 @@ function layout(page, main) {
     '@id': domain + '/#organization',
     name: 'Aegis Med Global',
     url: domain,
-    logo: domain + '/favicon.svg',
-    founder: { '@type': 'Person', name: 'Dr. Asha Abraham' },
-    contactPoint: {
-      '@type': 'ContactPoint',
-      telephone: '+' + phone,
-      contactType: 'International patient enquiries',
+    logo: domain + '/brand/aegis-shield.png',
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: contact.office.slice(0, 2).join(', '),
+      addressLocality: 'Ernakulam',
+      postalCode: '683104',
+      addressRegion: 'Kerala',
+      addressCountry: 'IN',
     },
+    founder: { '@type': 'Person', name: 'Dr. Asha Abraham' },
+    contactPoint: contact.phones.map((phone) => ({
+      '@type': 'ContactPoint',
+      telephone: dial(phone),
+      email: contact.email,
+      contactType: 'International patient enquiries',
+    })),
   }
   const items = page === 'ayurveda' ? ayurveda : medical
   const catalog = {
@@ -126,14 +138,14 @@ function layout(page, main) {
 <meta property="og:type" content="website">
 <meta property="og:image" content="${domain}/images/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/favicon.svg">
+<link rel="icon" href="/brand/favicon.png" type="image/png">
 <link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader.woff2" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="/fonts/newsreader-italic.woff2" crossorigin>
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">${JSON.stringify(page ? [org, catalog] : org)}</script>
+<script type="application/ld+json">${JSON.stringify(page && page !== 'enquiry' ? [org, catalog] : org)}</script>
 <script src="/site.js" defer></script>
 </head>
-<body>${header(page)}<main id="main">${main}</main>${footer()}</body>
+<body>${header(page)}<main id="main">${main}</main>${footer(page)}</body>
 </html>`
 }
 function accordion(rows, directory = false) {
@@ -142,7 +154,7 @@ function accordion(rows, directory = false) {
       ([title, body], i) => `
   <details>
     <summary>${directory ? `<span>${String(i + 1).padStart(2, '0')}</span>` : ''}${title}${icon('plus')}</summary>
-    <div><p>${body}</p>${directory ? `<a href="${chat}" class="text-link" data-enquiry="${title}">Enquire about this care ${arrow}</a>` : ''}</div>
+    <div><p>${body}</p>${directory ? `<a href="${enquiryUrl(title)}" class="text-link">Enquire about this care ${arrow}</a>` : ''}</div>
   </details>`,
     )
     .join('')}</div>`
@@ -245,7 +257,7 @@ function detail(page) {
      ${heading('Wellness in Kerala')}
      <h2>Ayurvedic <em>programmes.</em></h2>
      <p>Your practitioner determines the duration, therapies and suitability of your programme after a personal assessment.</p>
-     <div>${programmes.map((title, i) => `<a class="reveal" href="${chat}" data-enquiry="${7 * (i + 1)}-Day ${title} Programme"><span>${7 * (i + 1)} days</span>${title}${arrow}</a>`).join('')}</div>
+     <div>${programmes.map((title, i) => `<a class="reveal" href="${enquiryUrl(programmeName(title, i))}"><span>${7 * (i + 1)} days</span>${title}${arrow}</a>`).join('')}</div>
     </div></section>`
       : ''
   }
@@ -253,22 +265,77 @@ function detail(page) {
  </div>`
 }
 
-function footer() {
-  return `<aside class="closing">
+function contactDetails() {
+  return `<div class="contact-details">
+    ${contact.phones.map((phone) => `<a href="${tel(phone)}">${icon('phone')}${phone}</a>`).join('')}
+    <a href="${email}">${icon('mail')}${contact.email}</a>
+    <address>${icon('pin')}<span>${contact.office.join('<br>')}</span></address>
+  </div>`
+}
+
+function enquiryPage() {
+  const options = (names) => names.map((name) => `<option>${name}</option>`).join('')
+  return `<section class="lead enquiry-lead">
+    <div class="wrap">
+      ${heading('International Patient Services')}
+      <h1>Patient <em>enquiry.</em></h1>
+      <p>Tell us what kind of care you’re looking for. Our team can help you plan your visit and confirm which records your provider needs.</p>
+    </div>
+    <img src="/images/doctor.webp" alt="">
+  </section>
+  <div class="wrap enquiry-layout">
+    <form class="intake" id="patient-enquiry" aria-labelledby="intake-title">
+      <h2 id="intake-title">Tell us about your enquiry</h2>
+      <p class="intake-hint">Please fill in the required fields. Optional fields are marked.</p>
+      <fieldset disabled>
+        <div class="intake-fields">
+          <label>Name<input name="patientName" autocomplete="name" maxlength="120" placeholder="Enter your name" required></label>
+          <label>Country or region<input name="country" autocomplete="country-name" maxlength="80" placeholder="Enter your country or region" required></label>
+          <label>Callback number<input type="tel" name="callback" autocomplete="tel" maxlength="32" placeholder="Enter number with country code" required></label>
+          <label>Preferred language <span>(optional)</span><input name="language" maxlength="60" placeholder="e.g. English"></label>
+          <label class="field-wide">Treatment or service
+            <select name="treatment" required>
+              <option value="">Select a treatment or service</option>
+              <optgroup label="Medical care">${options(['Medical Specialties', ...medical.map(([name]) => name)])}</optgroup>
+              <optgroup label="Ayurveda and wellness">${options(['Ayurveda & Wellness', ...ayurveda.map(([name]) => name), ...programmes.map(programmeName)])}</optgroup>
+              <optgroup label="Other enquiries">${options(['Travel & accommodation', 'Patient support', 'I’m not sure yet'])}</optgroup>
+            </select>
+          </label>
+        </div>
+        <label class="intake-notes">Additional information <span>(optional)</span>
+          <textarea name="notes" rows="4" maxlength="600" placeholder="Describe your medical condition"></textarea>
+        </label>
+        <div class="intake-actions">
+          <p>Your email app will open a draft for you to review and send.</p>
+          <button type="submit" class="button gold">${icon('mail')} Prepare email enquiry ${arrow}</button>
+          <p class="intake-fallback" role="status" hidden>If your email app didn’t open, <a href="${email}">open the draft again</a> or contact our team directly.</p>
+        </div>
+      </fieldset>
+      <noscript><p>Email <a href="${email}">${contact.email}</a> to make an enquiry.</p></noscript>
+    </form>
+    <aside class="intake-contact" aria-labelledby="intake-contact-title">
+      <h2 id="intake-contact-title">Talk to our team</h2>
+      <p>Dr. Asha Abraham <small>Managing Director</small></p>
+      ${contactDetails()}
+    </aside>
+  </div>`
+}
+
+function footer(page) {
+  return `${page === 'enquiry' ? '' : `<aside class="closing">
    <div class="wrap">
     <h2>Let’s plan <em>your journey.</em></h2>
     ${button('Get in Touch')}
    </div>
- </aside>
+ </aside>`}
  <footer>
   <div class="wrap">
     <div class="footer-main">
       <div>${logo}<p>Medical tourism and international patient services in India.</p></div>
       <div><h3>Explore</h3>${[0, 1, 2].map(navLink).join('')}</div>
-      <div><h3>Plan your visit</h3>${[3, 4, 5].map(navLink).join('')}</div>
+      <div><h3>Plan your visit</h3>${[3, 4, 5].map(navLink).join('')}<a href="/enquiry/">Patient Enquiry</a></div>
       <div><h3>Contact us</h3>
-       <a href="${chat}" class="whatsapp-link" target="_blank" rel="noopener noreferrer">${icon('whatsapp')}${contact.whatsapp}</a>
-       ${contact.email ? `<a href="mailto:${contact.email}">${contact.email}</a>` : ''}
+       ${contactDetails()}
       </div>
     </div>
     <p class="notice"><strong>Important information</strong> Aegis Med Global provides medical tourism facilitation, international patient assistance and wellness travel coordination. It does not independently diagnose, prescribe or provide medical treatment. Clinical assessments, treatment recommendations and medical decisions are made by appropriately qualified healthcare professionals. Ayurvedic therapies and programmes are subject to individual assessment and practitioner recommendations. Specialty and treatment availability depends on the selected healthcare provider and applicable regulations.</p>
@@ -283,32 +350,14 @@ function footer() {
   <h3>Our mission</h3><p>To make healthcare travel to India more accessible and comfortable by connecting people with appropriate providers and coordinating the medical, travel and hospitality arrangements around their needs.</p>
   <h3>Our values</h3><p>Trust starts with clear communication. We show compassion by respecting every family’s circumstances, and integrity by being honest about what we can arrange. Our commitment to personalised care means staying involved through your return home.</p>
  </dialog>
- <dialog id="enquiry" aria-labelledby="enquiry-title">
-   <button class="dismiss" aria-label="Close">${icon('close')}</button>
-   ${heading('Contact Aegis')}
-   <h2 id="enquiry-title">Plan <em>your journey.</em></h2>
-   <p>Start a conversation with our patient team on WhatsApp at ${contact.whatsapp}.</p>
-   <form>
-    <label>How can we help?<select name="topic">
-      ${['General enquiry', 'Medical Specialties', 'Ayurveda & Wellness', 'Travel & accommodation', 'Patient support'].map((t) => `<option>${t}</option>`).join('')}
-    </select></label>
-    <label>First name <span>(optional)</span><input name="first" autocomplete="given-name" maxlength="60"></label>
-    <label>Travelling from <span>(optional)</span><input name="country" autocomplete="country-name" maxlength="80" placeholder="Country or region"></label>
-    <p>You can edit the message in WhatsApp before sending. Please leave out medical records and sensitive details.</p>
-    <button class="button gold">${icon('whatsapp')} Continue to WhatsApp ${arrow}</button>
-   </form>
- </dialog>`
+`
 }
 mkdirSync('dist', { recursive: true })
 cpSync('public', 'dist', { recursive: true })
-writeFileSync(
-  'dist/favicon.svg',
-  mark.replace('<svg', '<svg xmlns="http://www.w3.org/2000/svg"').replace('currentColor', '#166359'),
-)
 for (const page of Object.keys(pages)) {
   const path = 'dist/' + page
   mkdirSync(path, { recursive: true })
-  writeFileSync(path + '/index.html', layout(page, page ? detail(page) : home()))
+  writeFileSync(path + '/index.html', layout(page, page === 'enquiry' ? enquiryPage() : page ? detail(page) : home()))
 }
 writeFileSync(
   'dist/sitemap.xml',

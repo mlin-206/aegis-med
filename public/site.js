@@ -120,44 +120,47 @@ if (search) {
   filter()
 }
 
-const enquiry = $('#enquiry')
-const form = enquiry.querySelector('form')
-const topic = form.elements.topic
-let destination
-for (const link of document.querySelectorAll('[data-enquiry]')) {
-  link.addEventListener('click', (event) => {
-    event.preventDefault()
-    destination = link.href
-    topic.querySelector('[data-extra]')?.remove()
-    const subject = link.dataset.enquiry || 'General enquiry'
-    if (![...topic.options].some((option) => option.value === subject)) {
-      const option = new Option(subject, subject)
-      option.dataset.extra = ''
-      topic.add(option)
-    }
-    topic.value = subject
-    toggleMenu(false)
-    enquiry.showModal()
+const enquiryForm = $('#patient-enquiry')
+if (enquiryForm) {
+  const fields = enquiryForm.elements
+  const treatment = fields.treatment
+  const fallback = $('.intake-fallback')
+  const draftLink = fallback.querySelector('a')
+  const recipient = draftLink.href
+  const requested = new URLSearchParams(location.search).get('treatment')
+  if ([...treatment.options].some((option) => option.value === requested)) treatment.value = requested
+
+  enquiryForm.addEventListener('input', () => {
+    fallback.hidden = true
   })
+
+  enquiryForm.addEventListener('submit', (event) => {
+    event.preventDefault()
+    const name = fields.patientName.value.trim()
+    const country = fields.country.value.trim()
+    const callback = fields.callback.value.trim()
+    const language = fields.language.value.trim()
+    const notes = fields.notes.value.trim()
+    const message = [
+      'Hello Aegis Med Global,',
+      '',
+      'I would like help planning my visit.',
+      '',
+      'Name: ' + name,
+      'Country or region: ' + country,
+      'Callback number: ' + callback,
+      'Treatment or service: ' + treatment.value,
+      ...(language ? ['Preferred language: ' + language] : []),
+      ...(notes ? ['', 'Additional information:', notes] : []),
+      '',
+      'Please let me know what to prepare and how to share any documents you need.',
+    ].join('\r\n')
+    draftLink.href = recipient + '?subject=Patient%20enquiry&body=' + encodeURIComponent(message)
+    fallback.hidden = false
+    window.location.href = draftLink.href
+  })
+  enquiryForm.querySelector('fieldset').disabled = false
 }
-form.addEventListener('submit', (event) => {
-  event.preventDefault()
-  const first = form.elements.first.value.trim()
-  const country = form.elements.country.value.trim()
-  const message = [
-    'Hello Aegis Med Global.',
-    first && 'My name is ' + first + '.',
-    country && 'I am travelling from ' + country + '.',
-    topic.value === 'General enquiry'
-      ? 'I would like help planning my healthcare journey to India.'
-      : 'I would like to enquire about ' + topic.value + '.',
-  ]
-    .filter(Boolean)
-    .join(' ')
-  const url = new URL(destination)
-  url.searchParams.set('text', message)
-  window.open(url.href, '_blank', 'noopener,noreferrer')
-})
 $('[data-about]')?.addEventListener('click', () => $('#about-dialog').showModal())
 for (const modal of document.querySelectorAll('dialog')) {
   modal.querySelector('.dismiss').onclick = () => modal.close()

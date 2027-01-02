@@ -5,20 +5,14 @@ const paths = {
   close: 'm5 5 14 14M5 19 19 5',
   menu: 'M2 8h20M2 16h20',
   pin: 'M19.5 10c0 5.4-7.5 12-7.5 12S4.5 15.4 4.5 10a7.5 7.5 0 1 1 15 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
-  whatsapp:
-    'M21.7 11.8A9.7 9.7 0 0 1 7.3 20.4L2 22l1.5-5.2A9.7 9.7 0 1 1 21.7 11.8ZM8 7c-1 .5-1.7 2.2-.3 4.5 1.3 2.1 3.8 4.1 6 4.8 1.6.4 3.3-.4 3.4-2.1l-2.7-1.3-1.1 1.3a8.8 8.8 0 0 1-3.8-3.5l1-1.3-1-2.4Z',
+  phone: 'M22 16.9v3a2 2 0 0 1-2.2 2 18.5 18.5 0 0 1-8.1-2.9 18 18 0 0 1-5.5-5.5 18.5 18.5 0 0 1-2.9-8.1A2 2 0 0 1 5.3 3h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 2l-1.3 1.3a15 15 0 0 0 5.5 5.5l1.3-1.3a2 2 0 0 1 2-.6l3 .5a2 2 0 0 1 1.3 1.8Z',
+  mail: 'M3 5h18v14H3zM3 6l9 7 9-7',
   plus: 'M4 12h16M12 4v16',
   search: 'M17 17l5 5M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0Z',
 }
 export function icon(name) {
   return `<svg class="icon ${name}" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[name]}"/></svg>`
 }
-
-// Mirrored leaves around the central petal and cross
-export const mark = `<svg class="mark" viewBox="0 0 60 54" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
-<path d="M30 47C12 32 23 11 30 3c7 8 18 29 0 44Z"/>
-${[1, -1].map((dir) => `<g transform="translate(30 0) scale(${dir} 1)"><path d="M0 47c-13-3-21-16-21-35 4 1 9 4 12 8M0 47C-15 49-25 40-28 25c3 .2 6 1.2 9 2.4M0 47c-2-10-9-17-17-19"/></g>`).join('')}
-<path stroke-width="2.6" d="M30 18v12m-6-6h12"/></svg>`
 
 const illustrations = {
   medical: `<path d="M12 6H8a3 3 0 0 0-3 3v8a11 11 0 0 0 22 0V9a3 3 0 0 0-3-3h-4M12 4v5m8-5v5M16 28v4a11.5 11.5 0 0 0 23 0v-6"/><circle cx="39" cy="20" r="6"/><circle cx="39" cy="20" r="2"/>`,

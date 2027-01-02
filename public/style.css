@@ -171,8 +171,9 @@ header {
   gap: 10px;
 }
 .mark {
-  width: 55px;
-  color: var(--gold);
+  width: 49px;
+  height: auto;
+  flex: none;
 }
 .logo span {
   font: 450 32px/0.91 var(--serif);
@@ -253,7 +254,7 @@ nav :is([aria-current], a:hover, button:hover, .selected):after {
   border: 1px solid #ffffffb0;
   gap: 10px;
 }
-.contact .whatsapp {
+.contact .upRight {
   width: 21px;
 }
 .scrolled,
@@ -828,7 +829,8 @@ footer {
 }
 .finder,
 input,
-select {
+select,
+.intake textarea {
   font: 400 16px/1.35 var(--sans);
   border: 1px solid #173f3760;
   border-radius: 7px;
@@ -926,29 +928,6 @@ dialog h3 {
 }
 dialog p {
   font-size: 16px;
-}
-dialog form {
-  display: grid;
-  gap: 15px;
-  margin-top: 20px;
-}
-dialog label {
-  font-size: 15px;
-  font-weight: 600;
-}
-dialog label span {
-  font-weight: 400;
-}
-dialog input,
-dialog select {
-  margin-top: 5px;
-  padding: 11px;
-}
-dialog form p {
-  font-size: 14px;
-}
-dialog form .button {
-  gap: 12px;
 }
 
 @keyframes enter {
@@ -1236,7 +1215,7 @@ dialog form .button {
     font-size: 14px;
     gap: 7px;
   }
-  .contact .whatsapp {
+  .contact .upRight {
     width: 18px;
   }
   .logo {
@@ -1528,11 +1507,6 @@ dialog form .button {
   dialog h2 {
     font-size: 36px;
   }
-  dialog form .button {
-    font-size: 15px;
-    gap: 8px;
-    padding: 0 5px;
-  }
   .programmes span {
     font-size: 28px;
   }
@@ -1545,7 +1519,7 @@ dialog form .button {
     padding-inline: 10px;
     font-size: 13px;
   }
-  .contact .whatsapp {
+  .contact .upRight {
     display: none;
   }
   .path {
@@ -1580,5 +1554,172 @@ dialog form .button {
   }
   .actions .button .icon {
     display: none;
+  }
+}
+
+/* Patient enquiry */
+.enquiry-lead {
+  padding-top: calc(var(--bar) + clamp(38px, 6vw, 100px));
+  padding-bottom: clamp(42px, 5vw, 82px);
+  background-color: #073b3e;
+}
+.enquiry-lead:after {
+  background: linear-gradient(90deg, #073b3e, #073b3ed1 30%, #073b3e26),
+    linear-gradient(180deg, #08242680, transparent 50%);
+}
+.enquiry-lead .label {
+  color: var(--gold);
+}
+.enquiry-lead h1 {
+  margin-top: 22px;
+}
+.enquiry-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(255px, .48fr);
+  align-items: start;
+  gap: clamp(24px, 4vw, 64px);
+  max-width: 1220px;
+  padding-block: clamp(36px, 6vw, 96px);
+}
+.intake,
+.intake-contact {
+  padding: clamp(20px, 4vw, 54px);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+}
+.intake {
+  background: #fffefa;
+}
+.intake h2,
+.intake-contact h2 {
+  font-size: clamp(32px, 3vw, 46px);
+  margin: 0 0 12px;
+  text-wrap: wrap;
+}
+.intake-hint,
+.intake-actions p {
+  color: var(--muted);
+}
+.intake fieldset {
+  min-inline-size: 0;
+  border: 0;
+  margin: 26px 0 0;
+  padding: 0;
+}
+.intake-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 18px;
+}
+.field-wide {
+  grid-column: 1 / -1;
+}
+.intake label {
+  display: block;
+  font-weight: 600;
+}
+.intake label span {
+  font-size: .875em;
+  font-weight: 400;
+}
+.intake input:not([type="checkbox"]),
+.intake select {
+  display: block;
+  margin-top: 5px;
+  min-height: 49px;
+}
+.intake-notes {
+  margin-top: 24px;
+}
+.intake textarea {
+  display: block;
+  margin-top: 5px;
+  resize: vertical;
+  min-height: 100px;
+}
+.intake-actions {
+  display: grid;
+  justify-items: start;
+  gap: 16px;
+  margin-top: 26px;
+}
+.intake-actions p {
+  font-size: 15px;
+}
+.intake .button {
+  max-width: 100%;
+  gap: 10px;
+  padding-inline: clamp(12px, 3vw, 26px);
+  white-space: normal;
+}
+.intake button:disabled {
+  opacity: .65;
+  cursor: default;
+}
+.intake a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.intake noscript p {
+  margin-top: 16px;
+}
+.intake-contact {
+  position: sticky;
+  top: 100px;
+  background: #073b3e;
+  color: var(--paper);
+  padding: clamp(20px, 2.8vw, 42px);
+}
+.intake-contact h2 {
+  color: var(--gold);
+}
+.intake-contact p {
+  padding-top: 8px;
+  margin-bottom: 20px;
+}
+.intake-contact small {
+  display: block;
+  color: #dceae5;
+  font-size: .875em;
+}
+.contact-details {
+  display: grid;
+  gap: 10px;
+}
+.contact-details a,
+.contact-details address {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  overflow-wrap: anywhere;
+}
+.contact-details a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.contact-details address {
+  font-style: normal;
+}
+.contact-details .icon {
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  color: var(--gold);
+}
+
+@media (max-width: 760px) {
+  .enquiry-lead:after {
+    background: linear-gradient(90deg, #073638ef, #073638b8);
+  }
+  .enquiry-layout {
+    grid-template-columns: 1fr;
+  }
+  .intake-contact {
+    position: static;
+  }
+}
+@media (max-width: 520px) {
+  .intake-fields {
+    grid-template-columns: 1fr;
   }
 }
